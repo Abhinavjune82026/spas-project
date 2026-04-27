@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<h2>Register</h2>
+<form action="/register" method="post">
+    <input type="text" name="username" placeholder="Username" required><br>
+    <input type="email" name="email" placeholder="Email" required><br>
+    <input type="password" id="password" name="password" placeholder="Password" required><br>
+    <div id="strength-bar"></div>
+    <button type="submit">Register</button>
+</form>
+<div th:if="${errors}">
+    <p th:each="err : ${errors}" th:text="${err}" style="color:red;"></p>
+</div>
+<script src="/strength.js"></script>
+</body>
+</html>
